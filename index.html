@@ -279,6 +279,9 @@ eased:  0.3 A × 2 Ω = 0.6 V sag → OK to 7.6 V</div>
 <li><b>Missing section:</b> Before submitting each later homework, I checked it against every part of the prompt so nothing got left out.</li>
 <li><b>Result:</b> The comments on the rest of my homeworks were short notes like "Thanks for your submission and thoroughness, good work!" That told me the fixes worked, but it also means most of my detailed outside feedback came from peers instead of grading.</li>
 </ul></div>
+<div class="card" id="j-family"><b>My wife, informal review at home</b>
+<p><i>What she said:</i> Move the servo down to the base plate and run a longer line up over a pulley at the top of the tower, then back down to the platform.</p>
+<p><i>What I did with it:</i> I compared it to my top-mounted servo. Her version takes weight off the top of the tower so it wobbles less, keeps the servo wires short and next to the Arduino, and makes the servo easier to reach. The cost is an extra idler pulley and axle, a little more friction, and a longer line that can stretch. Lift height stays the same, since it still comes from the 25 mm spool and the 180° sweep, and the servo's safety factor of about 6 easily covers the extra friction. The current design doesn't have a wobble problem yet, so I kept the servo on top and listed her layout as a recommendation if testing shows the tower shaking.</p></div>
 
 <h3>How the final design measures up</h3>
 <p>Scored against the Sheet 1 requirements. "Predicted" means backed by analysis or simulation but not yet measured on a built device.</p>
@@ -315,6 +318,7 @@ eased:  0.3 A × 2 Ω = 0.6 V sag → OK to 7.6 V</div>
 <tr><td>Confirm the platform reached the top</td><td>Add a second micro switch at the top of travel, so the Uno only releases and lowers after it is pressed</td><td>Adds one part and one input pin</td></tr>
 <tr><td>Replace the 9 V battery</td><td>Use a USB power bank with a split cable for the servo, as in my Module 5 plan; it holds voltage better under servo spikes</td><td>Needs a cable mount on the base</td></tr>
 <tr><td>Lengthen the visible action</td><td>Agree a longer timing window with #22, then slow the lift to 3 s in code; a magazine through the load port could also queue several balls</td><td>Changes the promised 2–3 s interface, so both neighbors must agree</td></tr>
+<tr><td>Move the servo to the base if the tower wobbles</td><td>Mount the SG90 on the base plate next to the Uno and run the line up over an idler pulley on the top cap and down to the bridle (my wife's idea); this lowers the center of mass and shortens the servo wiring</td><td>Adds a pulley, an axle and some friction; recheck the line force and line stretch</td></tr>
 <tr><td>Lower guide friction</td><td>Line the tower channel with PTFE tape or use two steel guide rods</td><td>Rods add cost and alignment steps</td></tr>
 </tbody></table></div>
 </section>
