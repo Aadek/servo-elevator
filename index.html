@@ -79,7 +79,7 @@ dialog button{position:fixed;top:12px;right:12px;min-width:44px;min-height:44px;
 <li class="p"><a href="#evaluation">4. Evaluation</a></li>
 <li class="s"><a href="#el-j">Feedback</a></li><li class="s"><a href="#el-k">Reflection</a></li><li class="s"><a href="#el-l">Recommendations</a></li>
 </ol>
-<div class="nb" id="chain">Machine order:<br><a data-link="prev" href="#chain">← #20 Daniel Bell</a> · <b>#21</b> · <a data-link="next" href="#chain">#22 Zephram Kazimer →</a><br><small class="st">(neighbor portfolio links coming)</small></div>
+<div class="nb" id="chain-nav">Machine order:<br>#20 Daniel Bell<br>→ <b>#21 Tyler Lane (this project)</b><br>→ #22 Zephram Kazimer<br><a href="#chain">How they connect</a></div>
 </aside>
 <main>
 <header class="intro" id="top">
@@ -87,6 +87,10 @@ dialog button{position:fixed;top:12px;right:12px;min-width:44px;min-height:44px;
 <h1>Servo Spool Elevator</h1>
 <p class="lede">My stage of our class Rube Goldberg machine. A 1-inch steel ball from Daniel's device (#20) trips my trigger flap, an Arduino turns a servo that winds up a spool, the spool lifts the ball 78.5 mm up a 3D-printed tower, and the ball rolls down a ramp to Zephram's device (#22).</p>
 <figure class="hero"><img src="img/hero.jpg" alt="Rendered assembly: blue printed tower with a red-orange lift platform holding a steel ball near the top, an orange spool on top, a green ramp sloping down to the right, and an Arduino, battery box and trigger switch on a grey base plate." data-zoom></figure>
+<section id="chain" class="chain"><h3 style="margin-top:28px">Where it fits in the class machine</h3>
+<p><b>From #20, Daniel Bell's servo-driven ball elevator:</b> two servo winches lift a printed holder up three guide bars, and at the top his 1-inch steel ball rolls out down his ramp. That ball lands on my hinged trigger flap and presses the micro switch, which starts my cycle.</p>
+<p><b>To #22, Zephram Kazimer's Goldberg Assembly #22:</b> my ball leaves my ramp 50 mm above the base at about 0.7 m/s, roughly 2.3 s after my trigger, and hits Zephram's hinged gate. An IMU on the gate senses the hit and starts his worm-gear and lead-screw mechanism.</p>
+<p>Both hand-offs were agreed on the class "Inputs → Outputs" board in Modules 4–5, and the speed, height and timing of my output are the numbers I designed and checked against throughout this page.</p></section>
 <p class="glance"><span>Lift <b>78.5 mm</b></span><span>Trigger to output <b>≈ 2.3 s</b></span><span>Ball out at <b>0.65–0.75 m/s</b></span><span>New parts <b>$21.91</b></span><span><b>7</b> printed parts</span></p>
 </header>
 <section class="part" id="problem">
@@ -300,7 +304,7 @@ eased:  0.3 A × 2 Ω = 0.6 V sag → OK to 7.6 V</div>
 </section>
 <footer>
 <p>Tyler Lane · ME 382, Oregon State University Ecampus, Fall 2026. Renders and drawings come from my parametric model of the design; the simulations and the video are my own models.</p>
-<p><a data-link="prev" href="#chain">← #20 Daniel Bell</a> · <a href="#top">Back to top</a> · <a data-link="next" href="#chain">#22 Zephram Kazimer →</a></p>
+<p>Previous in the machine: #20 Daniel Bell · Next: #22 Zephram Kazimer · <a href="#top">Back to top</a></p>
 </footer>
 </main>
 </div>
