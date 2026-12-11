@@ -261,8 +261,16 @@ eased:  0.3 A × 2 Ω = 0.6 V sag → OK to 7.6 V</div>
 <p class="kick">Part 4 · Modules 1–10</p><h2>Evaluation, reflection and recommendations</h2>
 
 <h3 id="el-j">External evaluation <span class="el">rubric J</span></h3>
-<p>Feedback came from peer reviews on the discussion boards, the Module 6 digital design review, the instructor, and the neighbors whose devices connect to mine. Each row records what was said and what I changed.</p>
-<div class="card" id="j-pending"><b>Being added:</b> peer and instructor comments from Modules 1–10, each with the change it led to.</div>
+<p>This is the outside feedback I got on the design and what I did with it, including the parts I chose not to change and why.</p>
+<div class="card" id="j-zephram"><b>Zephram Kazimer (#22), Module 6 design review, Nov 6</b>
+<p><i>What he said:</i> Concept A was "simple and well thought out," but depending on ramp weight and friction I might need a second pulley for more mechanical advantage. He'd have picked a stepper over the servo since it isn't limited to 180°. Concept B was a sound backup. For Concept C, the gate timing would be critical and the SG90 might not be fast enough, so I'd need a second gate to pre-load the next ball. He also liked how specific my part names and dimensions were.</p>
+<p><i>What I did with it:</i></p>
+<ul>
+<li><b>Mechanical advantage:</b> I ran the torque numbers before adding a pulley. With a 25 mm spool the servo has a safety factor of about 6 on lift force, so a second pulley wasn't needed. His point about friction turned out to be the real issue, though. The Sheet 3 jam check showed my first lug guide would bind, and that's why the platform moved to the bridle guide (SF 7.6).</li>
+<li><b>Stepper vs. servo:</b> I kept the servo and sized the spool so 180° gives the full 78.5 mm lift. A stepper would need a driver board and pull more current from the 9V battery, and the servo already holds position at the top and bottom without limit switches. The trade-off is that the lift height is fixed by the spool radius. If I ever needed more height, a stepper or a continuous-rotation servo would be the fix.</li>
+<li><b>Concept C timing:</b> I agreed, and it was one of the reasons C lost in the Pugh matrix. A two-gate magazine adds a second moving part that has to be timed against the first.</li>
+<li><b>Concept B as a backup:</b> I kept the tipping cradle as the fallback if the spool lift had failed testing.</li>
+</ul></div>
 
 <h3>How the final design measures up</h3>
 <p>Scored against the Sheet 1 requirements. "Predicted" means backed by analysis or simulation but not yet measured on a built device.</p>
