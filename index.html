@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tyler Lane – ME 382 final design portfolio: a servo spool ball elevator for a class Rube Goldberg machine.">
+<meta name="author" content="Tyler Lane">
+<title>Servo Spool Elevator – Tyler Lane</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a student's own project report, plain and specific.
+   IDEA: a bound design report: table of contents down the side, chapters in order, figures with numbered captions.
+   PICTURE: the rendered elevator up front, then the drawings and the simulation video where they belong.
+   COLOUR and TYPE: off-white paper, black ink, Oregon State orange for marks and the design's own line on charts. Roboto Slab + Source Serif 4.
+   LAYOUT: sticky contents column on the left, one reading column on the right; stacks on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#faf9f6,#141414);--ink:light-dark(#1c1c1c,#ecebe7);--mut:light-dark(#5e5d58,#a9a8a2);--line:light-dark(#dcd9d1,#302f2c);--soft:light-dark(#f0eee8,#1e1e1c);--red:light-dark(#d73f09,#ff7a3d);--blue:light-dark(#2b2b2b,#e2e1dc);--green:light-dark(#4d6b2f,#9cc46b);--amb:light-dark(#9a6a06,#e5ad4a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:"Roboto Slab",Georgia,serif;font-weight:700;line-height:1.12;text-wrap:balance;margin:0 0 .45em}
+h1{font-size:clamp(38px,5.5vw,56px)}h2{font-size:clamp(28px,3.6vw,38px)}h3{font-size:22px;margin-top:1.8em}
+p{margin:.65em 0;max-width:70ch}a{color:var(--red)}
+.fig{position:relative;min-height:320px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:20px;scroll-behavior:smooth}
+table{border-collapse:collapse;width:100%;font-size:15.5px;margin:.8em 0}th,td{border-bottom:1px solid var(--line);padding:7px 10px 7px 0;text-align:left;vertical-align:top}th{font-weight:600;border-bottom:2px solid var(--ink)}td.n,th.n{text-align:right;white-space:nowrap}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:12px}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<style>
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1380px;margin:0 auto}
+aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding:36px 24px 28px 28px;border-right:1px solid var(--line);font-size:15px;line-height:1.45}
+aside .who{font:700 20px "Roboto Slab",serif}aside .sub{color:var(--mut);margin:4px 0 22px}
+aside ol{list-style:none;margin:0;padding:0}aside li{margin:2px 0}aside a{color:var(--ink);text-decoration:none;display:block;padding:4px 0}
+aside a:hover,aside a:focus-visible{color:var(--red)}aside .p{font-weight:600;margin-top:12px}aside .s{padding-left:14px;color:var(--mut)}aside .s a{color:var(--mut)}
+aside .nb{border-top:1px solid var(--line);margin-top:22px;padding-top:14px;color:var(--mut)}aside .nb a{display:inline;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line)}
+main{padding:44px clamp(18px,4vw,64px) 40px}
+.intro .kick,.kick{font:500 15px "Roboto Slab",serif;color:var(--red);margin:0 0 6px}
+.lede{font-size:20px;color:var(--mut);max-width:62ch}
+.hero{margin:26px 0 10px;border:1px solid var(--line);background:#fff}.hero img{width:100%;display:block;max-height:min(70vh,600px);object-fit:contain}
+.glance{font-size:16px;color:var(--mut);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;display:flex;flex-wrap:wrap;gap:4px 22px;max-width:none}
+.glance b{color:var(--ink)}
+.part{border-top:1px solid var(--line);margin-top:56px;padding-top:40px}
+.el{font:500 13px "Roboto Slab",serif;color:var(--mut);white-space:nowrap;margin-left:6px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+.gal,.rev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ana{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(16px,3vw,36px);align-items:start;margin:18px 0 28px}
+figure{margin:18px 0}figure .paper{background:#fff;border:1px solid var(--line);padding:4px;cursor:zoom-in}figure img{width:100%;display:block}
+figcaption{font-size:14.5px;font-style:italic;color:var(--mut);margin-top:6px}
+.vid video{width:100%;display:block;background:#fff;border:1px solid var(--line)}
+.card{border-left:3px solid var(--line);padding:4px 0 4px 16px;margin:16px 0}
+.eq{font:14.5px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--soft);padding:10px 14px;overflow-x:auto;white-space:pre}
+.dec{border-left:3px solid var(--red);padding:2px 0 2px 14px;margin:12px 0}.dec b{color:var(--red)}
+ul.tight{padding-left:1.2em;margin:.4em 0}ul.tight li{margin:.25em 0}
+.ok{color:var(--green);font-weight:600}.no2{color:var(--red);font-weight:600}.tbd{color:var(--amb);font-weight:600}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mut);margin-top:6px}.leg i{display:inline-block;width:18px;height:3px;vertical-align:4px;margin-right:6px}
+footer{border-top:1px solid var(--line);margin-top:56px;padding-top:18px;color:var(--mut);font-size:15px}
+dialog{border:0;padding:0;background:transparent;max-width:min(96vw,1600px)}dialog::backdrop{background:rgb(0 0 0/.85)}dialog img{max-width:100%;max-height:88vh;display:block;background:#fff}
+dialog button{position:fixed;top:12px;right:12px;min-width:44px;min-height:44px;border-radius:22px;border:0;font-size:22px;background:#fff;color:#111;cursor:pointer}
+@media(max-width:980px){.layout{grid-template-columns:1fr}aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:22px max(4vw,16px)}aside ol{display:flex;flex-wrap:wrap;gap:0 16px}aside .s{display:none}aside .p{margin-top:0}}
+@media(max-width:820px){.two,.ana{grid-template-columns:1fr}.rev{grid-template-columns:1fr}}
+@media(max-width:700px){.gal{grid-template-columns:1fr}}
+</style>
+<div class="layout">
+<aside>
+<div class="who">Tyler Lane</div>
+<div class="sub">ME 382 Introduction to Design<br>Oregon State University · Fall 2026<br>Rube Goldberg machine, stage #21</div>
+<ol>
+<li class="p"><a href="#top">Overview</a></li>
+<li class="p"><a href="#problem">1. The problem</a></li>
+<li class="s"><a href="#el-a">Problem and stakeholders</a></li><li class="s"><a href="#el-b">Similar products</a></li><li class="s"><a href="#el-c">Requirements</a></li>
+<li class="p"><a href="#solution">2. Finding a solution</a></li>
+<li class="s"><a href="#el-d">Functions</a></li><li class="s"><a href="#el-e">Concepts and selection</a></li><li class="s"><a href="#el-f">Early analysis</a></li>
+<li class="p"><a href="#design">3. Design and simulation</a></li>
+<li class="s"><a href="#el-g">Model and revisions</a></li><li class="s"><a href="#el-h">Engineering analysis</a></li><li class="s"><a href="#el-i">Simulation and video</a></li>
+<li class="p"><a href="#evaluation">4. Evaluation</a></li>
+<li class="s"><a href="#el-j">Feedback</a></li><li class="s"><a href="#el-k">Reflection</a></li><li class="s"><a href="#el-l">Recommendations</a></li>
+</ol>
+<div class="nb" id="chain">Machine order:<br><a data-link="prev" href="#chain">← #20 Daniel Bell</a> · <b>#21</b> · <a data-link="next" href="#chain">#22 Zephram Kazimer →</a><br><small class="st">(neighbor portfolio links coming)</small></div>
+</aside>
+<main>
+<header class="intro" id="top">
+<p class="kick">ME 382 Final Portfolio</p>
+<h1>Servo Spool Elevator</h1>
+<p class="lede">My stage of our class Rube Goldberg machine. A 1-inch steel ball from Daniel's device (#20) trips my trigger flap, an Arduino turns a servo that winds up a spool, the spool lifts the ball 78.5 mm up a 3D-printed tower, and the ball rolls down a ramp to Zephram's device (#22).</p>
+<figure class="hero"><img src="img/hero.jpg" alt="Rendered assembly: blue printed tower with a red-orange lift platform holding a steel ball near the top, an orange spool on top, a green ramp sloping down to the right, and an Arduino, battery box and trigger switch on a grey base plate." data-zoom></figure>
+<p class="glance"><span>Lift <b>78.5 mm</b></span><span>Trigger to output <b>≈ 2.3 s</b></span><span>Ball out at <b>0.65–0.75 m/s</b></span><span>New parts <b>$21.91</b></span><span><b>7</b> printed parts</span></p>
+</header>
+<section class="part" id="problem">
+<p class="kick">Part 1 · Modules 1–3</p><h2>Presenting and justifying the problem</h2>
+
+<h3 id="el-a">The problem <span class="el">rubric A</span></h3>
+<div class="two"><div>
+<p>The class builds one long Rube Goldberg machine. Each student designs one stage: it must accept whatever the previous stage outputs, perform at least one powered (mechatronic) function, and hand a predictable output to the next stage. My stage is #21, between Daniel Bell (#20) and Zephram Kazimer (#22).</p>
+<p>The real constraints come from the people around the device, not just the physics. I'm an Ecampus student, so everything has to be built at home with a 3D printer, an Arduino Uno kit and hand tools. The machine gets run over and over for testing and video, so the device has to reset itself. And because #22 designs around my output, my output has to land in the same place at the same speed every time.</p>
+<p>I mapped ten stakeholders in three tiers and gave each one need. Tier 1 interacts with the device directly, Tier 2 is affected indirectly, Tier 3 sits outside the course.</p>
+</div><figure><div class="paper"><img src="img/gantt.jpg" alt="Gantt chart of all ten modules from Sept 28 to Dec 11 with each task as a colored bar and red deadline lines" data-zoom></div><figcaption>Module 1 project plan: every deliverable from goal-setting to this portfolio, with deadlines as red lines.</figcaption></figure></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Tier</th><th>Stakeholder</th><th>Need</th><th>Why it matters</th></tr></thead><tbody>
+<tr><td>1</td><td>Me (designer and builder)</td><td>Inexpensive to build</td><td>I pay for the parts and build it myself.</td></tr>
+<tr><td>1</td><td>Upstream student (#20)</td><td>Reliably accepts the incoming input</td><td>If my device misses their output, their work looks broken too.</td></tr>
+<tr><td>1</td><td>Downstream student (#22)</td><td>Output delivered consistently in the same place</td><td>They design around whatever my device puts out.</td></tr>
+<tr><td>1</td><td>Course instructor</td><td>Includes a powered (mechatronic) function</td><td>A project requirement.</td></tr>
+<tr><td>1</td><td>Machine operator (instructor/TA)</td><td>Quick to reset between runs</td><td>The full machine is run repeatedly for testing and video.</td></tr>
+<tr><td>2</td><td>Future ME 382 students</td><td>Easy to maintain and repair</td><td>Later terms may reuse or repair the machine.</td></tr>
+<tr><td>2</td><td>Other Ecampus students</td><td>Buildable at home with a 3D printer and hand tools</td><td>No machine shop access.</td></tr>
+<tr><td>2</td><td>TA / machine integrator</td><td>Fits its allotted space</td><td>Every stage has to fit the class layout.</td></tr>
+<tr><td>3</td><td>Potential employers</td><td>Engaging and easy to see on video</td><td>This public portfolio is what they see.</td></tr>
+<tr><td>3</td><td>Public / outreach visitors</td><td>Safe to be around</td><td>The machine may be shown at OSU events.</td></tr>
+</tbody></table></div>
+
+<h3 id="el-b">Products with a similar function <span class="el">rubric B</span></h3>
+<p>I benchmarked three powered ball movers: a commercial toy, a university capstone stage, and a hobbyist design discussion. Each one taught me something specific.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Product</th><th>What it does</th><th>Strengths</th><th>Shortcomings</th></tr></thead><tbody>
+<tr><td><a href="https://www.ravensburger.us/en-US/products/gravitrax/gravitrax-elements/gravitrax-power-elevator-26200">GraviTrax POWER Elevator</a> (Ravensburger, $34.99)</td><td>Battery-powered spiral lift that senses a marble and carries it up 7 levels, 11 × 11 cm</td><td>Fully automatic, compact, 4.4/5 on the maker's site and about 4.7/5 from ~1,800 Amazon.de reviews</td><td>Marble size and track are proprietary; molded part I can't build or modify; reviewers note a loud motor and high price</td></tr>
+<tr><td><a href="https://sce.nau.edu/capstone/projects/ME/2018/18Sum2RubeGoldberg/Documents/Final%20Rube%20GoldBerg%20Operation%20Manual.pdf">NAU 2018 capstone timing-pulley escalator</a></td><td>9 V DC motor runs a chain carrier from bottom to top; sensors confirm arrival</td><td>Big visible motion, cheap parts, arrival sensing</td><td>Its manual says it gets hot after about 12 lifts, needs a manual restart if the ball is missed, and depends on fresh batteries</td></tr>
+<tr><td><a href="https://community.robotshop.com/forum/t/motor-selection-rube-goldberg-machine/28205">Servo tipping bucket</a> (RobotShop forum, 2017)</td><td>Arduino + servo tips a bucket so a ball rolls onto a track, then returns</td><td>Closest to what I can build; self-resetting</td><td>Forum advice: size for worst-case torque, keep load off the servo shaft, servos have a limited duty cycle, cut power when idle</td></tr>
+</tbody></table></div>
+<p><b>What I carried forward:</b> make it reset itself (A, C); oversize the motor and cut power at idle, because both B and C show motors failing when pushed continuously; keep loads off the motor shaft; and stay small and printable at home.</p>
+
+<h3 id="el-c">Design requirements <span class="el">rubric C</span></h3>
+<div class="two"><div>
+<p>Each need became a measurable specification. Priority (1–5) is the weight each need received when I scored concepts, which came from how the stakeholders split their importance in my House of Quality.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Requirement</th><th class="n">Priority</th><th>Target</th><th>Limit</th></tr></thead><tbody>
+<tr><td>Output in a consistent spot (repeatability)</td><td class="n">5</td><td>±10 mm</td><td>±20 mm</td></tr>
+<tr><td>Hand-off spans the gap to #22</td><td class="n">5</td><td>rolling output</td><td>—</td></tr>
+<tr><td>Reliably captures the input</td><td class="n">4</td><td>90% of balls</td><td>≥80%</td></tr>
+<tr><td>Output speed and height adjustable</td><td class="n">4</td><td>0.5–1.0 m/s</td><td>—</td></tr>
+<tr><td>Buildable at home (longest print)</td><td class="n">4</td><td>6 h</td><td>12 h</td></tr>
+<tr><td>Safe (max operating voltage)</td><td class="n">4</td><td>5 V DC</td><td>12 V DC</td></tr>
+<tr><td>Low cost to build</td><td class="n">3</td><td>$40</td><td>$75</td></tr>
+<tr><td>Quick reset between runs</td><td class="n">3</td><td>60 s</td><td>120 s</td></tr>
+<tr><td>Fits its space (largest dimension)</td><td class="n">3</td><td>300 mm</td><td>450 mm</td></tr>
+<tr><td>Engaging on video (visible action)</td><td class="n">3</td><td>5 s</td><td>2–10 s</td></tr>
+<tr><td>Easy to maintain (part swap time)</td><td class="n">2</td><td>5 min</td><td>10 min</td></tr>
+<tr><td>Powered subfunctions</td><td class="n">req.</td><td>1</td><td>1</td></tr>
+</tbody></table></div>
+</div><figure><div class="paper"><img src="img/hoq.jpg" alt="House of Quality matrix relating ten stakeholder needs to ten engineering specifications, with a correlation roof and benchmark ratings" data-zoom></div><figcaption>House of Quality (Module 2): needs vs. specs, the trade-off roof, and benchmark scores for the three products above.</figcaption></figure></div>
+</section>
+
+<section class="part" id="solution">
+<p class="kick">Part 2 · Modules 3–5</p><h2>Generating and analyzing an original solution</h2>
+
+<h3 id="el-d">Design for function <span class="el">rubric D</span></h3>
+<div class="two"><div>
+<p>I broke the job into ten solution-neutral functions using Stone's functional basis (verb + flow, no components): import, guide and stop the solid; sense status; process signal; import and convert electrical energy; transfer rotational energy; position and export the solid.</p>
+<p>The function structure tracks three flows. Material: one ball in, the same ball out. Signal: the ball's arrival becomes a status signal, the controller waits, then commands the actuator. Energy: electrical energy in, converted to rotation, with losses leaving as heat, sound and friction. Making it complete forced two functions I'd missed, <i>distribute</i> and <i>actuate</i> electrical energy.</p>
+<p>The elevator I eventually chose adds one function, <b>convert rotational to translational energy</b> (spool and line lifting the platform), which I sketched as an alternative at this stage.</p>
+</div><div>
+<figure><div class="paper"><img src="img/function_structure.jpg" alt="Function structure block diagram with material, signal and energy flows crossing a system boundary" data-zoom></div><figcaption>Function structure (Module 3), drawn for my practice concept.</figcaption></figure>
+<figure><div class="paper"><img src="img/sketch_elevator.jpg" alt="Hand-style sketch of a ball elevator: platform between two rails, spool on a servo, ramp at the top" data-zoom></div><figcaption>The first elevator sketch, already with the slanted floor that rolls the ball out at the top.</figcaption></figure>
+</div></div>
+
+<h3 id="el-e">Concept generation, analysis and selection <span class="el">rubric E</span></h3>
+<p>A morphology table listed several ways to do each function. I combined them into nine concepts: three possible inputs from #20 (drop, push, rotation) crossed with three output styles (roll, drop, push).</p>
+<figure><div class="paper"><img src="img/nine_concepts.jpg" alt="Grid of nine concept sketches: tipping cradle, magazine with gate, spool elevator, trapdoor, flip cup, rotary pocket disc, swing arm, rack and pinion pusher, spring striker" data-zoom></div><figcaption>The nine Module 4 concepts. Each column shares an input handler; every output mechanism is different.</figcaption></figure>
+<div class="two"><div>
+<p>I scored all nine in a weighted Pugh chart against the tipping cradle. The rolling-ball row won outright: a dropped ball or a push only works if #22's device is directly under or touching mine, while a ramp can span the gap between two separate bases, and its exit speed can be tuned by ramp length.</p>
+<p>The <b>spool elevator scored +2</b>, the only positive total. It costs a little in size and parts, but it is the most visible on video and lets me set the exit speed. Because the margins were small, I carried three concepts into detailed design and used analysis to confirm the elevator before committing.</p>
+<p><b>Output I posted for #22:</b> a 1" (25.4 mm) steel ball, about 65 g, rolls out to the right, leaving my ramp 50 mm above the mounting surface at 0.5–1.0 m/s, 2–3 s after the trigger.</p>
+</div><figure><div class="paper"><img src="img/pugh.jpg" alt="Pugh chart table with eleven weighted objectives and nine concepts scored plus, same or minus; spool elevator totals plus 2" data-zoom></div><figcaption>Pugh chart (Module 5). Weighted totals: elevator +2, magazine 0, cradle 0, all drop and push concepts below zero.</figcaption></figure></div>
+<div class="gal">
+<figure><div class="paper"><img src="img/concept_A.jpg" alt="Detailed concept A, servo spool elevator" data-zoom></div><figcaption>A – Spool elevator (selected)</figcaption></figure>
+<figure><div class="paper"><img src="img/concept_B.jpg" alt="Detailed concept B, servo tipping cradle" data-zoom></div><figcaption>B – Tipping cradle (backup)</figcaption></figure>
+<figure><div class="paper"><img src="img/concept_C.jpg" alt="Detailed concept C, ball magazine with servo gate" data-zoom></div><figcaption>C – Magazine with servo gate</figcaption></figure>
+</div>
+
+<h3 id="el-f">STEM principles applied <span class="el">rubric F</span></h3>
+<p>Four analyses, each a different kind, sized the selected concept and its alternatives before any CAD.</p>
+<div class="two"><div>
+<p><b>Spool size and servo torque.</b> Lift from a 180° sweep is arc length, so the radius follows directly. I checked torque with a 1.5× allowance for friction (later shown to be the weak spot; see Sheet 3).</p>
+<div class="eq">L = r·θ = 25 mm × π = 78.5 mm
+F = 1.5 × (0.080 kg × 9.81) = 1.18 N
+T = F·r = 1.18 × 0.025 = 0.029 N·m
+SG90 stall ≈ 0.177 N·m  →  SF ≈ 6</div>
+<p><b>Exit speed from energy.</b> A rolling solid sphere stores 2/7 of its kinetic energy as rotation:</p>
+<div class="eq">m g h = ½ m v² + ½ (⅖ m R²)(v/R)² = 0.7 m v²
+v = √(10 g h / 7) → h = 50 mm gives 0.84 m/s ideal</div>
+</div><div>
+<p><b>Electrical power budget.</b> A stalling SG90 can spike about 650 mA, more than the Uno's 5 V path should carry, so I planned a capacitor across the servo leads to absorb start-up spikes and a separate supply path.</p>
+<p><b>Lip and tip angle (concept B).</b> The ball rolls over a lip of height h once the tilt α satisfies cos α = (R − h)/R; a 1.5 mm lip needs 28°, so a 32° tilt gives margin.</p>
+<div class="dec"><b>Decision:</b> spool elevator, r = 25 mm, 50 mm drop to the exit, timing ≈ 2–3 s. The tipping cradle stays as the backup because it reuses the same servo, ramp and electronics.</div>
+</div></div>
+</section>
+
+<section class="part" id="design">
+<p class="kick">Part 3 · Modules 6–9</p><h2>Detailed design, prototyping and simulation</h2>
+
+<h3 id="el-g">Computational modeling of the assembly <span class="el">rubric G</span></h3>
+<p>The design went through three revisions, each driven by an analysis or a manufacturing review rather than by trial and error. I modeled the geometry parametrically in Python, so every drawing, render and dimension below comes from the same numbers; changing the platform height re-flows the tower, ramp and exit height together.</p>
+<div class="rev">
+<figure><div class="paper"><img src="img/revA_assembly.jpg" alt="Rev A assembly drawing" data-zoom></div><figcaption><b>Rev A (Module 6).</b> Flat platform with the line tied at one edge, 125 mm tower, 15° ramp, first BOM and drawings.</figcaption></figure>
+<figure><div class="paper"><img src="img/revB_assembly.jpg" alt="Rev B assembly drawing" data-zoom></div><figcaption><b>Rev B (Module 7).</b> Analysis showed rev A would jam. V-trough platform with a centered bridle, 140 mm tower, 17.2° ramp, rear load port, heat-set inserts.</figcaption></figure>
+<figure><div class="paper"><img src="img/assembly_sheet.jpg" alt="Rev C assembly drawing with top, front and right views, isometric with balloons, BOM table and title block" data-zoom></div><figcaption><b>Rev C (Modules 8–9).</b> Redesigned for home 3D printing: support-free bridle, skirted ramp, split base. Current assembly drawing and 21-line BOM.</figcaption></figure>
+</div>
+<div class="two"><div>
+<p><b>Manufacturing and assembly decisions (Module 7).</b> Five DFM/DFA principles shaped rev B:</p>
+<ul class="tight">
+<li>Uniform 2 mm walls: the platform became a shell instead of a solid block.</li>
+<li>Fillets (R2/R3) where tall walls meet flanges, so prints don't crack at sharp corners.</li>
+<li>Fewer parts: the switch bracket merged into the base plate.</li>
+<li>One fastener: 12 brass heat-set inserts and M3 × 10 screws replaced 14 mixed screws and 19 loose nuts.</li>
+<li>Error-proofing: a rib and slot let the platform enter the tower only one way.</li>
+</ul>
+<p><b>Design for 3D printing (Modules 8–9).</b> Rev C removed every support and warping risk I could find. The bridle's angled arms became vertical posts with straight bridged beams. The ramp's legs became full side skirts, so its sloped floor bridges between walls. The 300 mm base splits into two dovetailed halves to fit a 220–256 mm bed. Sideways holes became teardrops. Critical holes are printed small and drilled to size, an idea taken from the machining module.</p>
+<p><b>Cost:</b> $61.08 for everything including parts I already own, $21.91 in new purchases.</p>
+</div><div>
+<figure><div class="paper"><img src="img/render_side.jpg" alt="Render from the input side showing trigger flap, Arduino, battery box and the load port in the tower back wall" data-zoom></div><figcaption>Input side: trigger flap and micro switch (7, 13), Uno (10), switched 9 V battery box (12), and the tower's back load port.</figcaption></figure>
+<figure><div class="paper"><img src="img/revC_platform_sheet.jpg" alt="Rev C lift platform drawing with print callouts" data-zoom></div><figcaption>Rev C platform drawing with its 3D-print (P) and machining/finishing (M) callouts.</figcaption></figure>
+</div></div>
+
+<h3 id="el-h">Physics and engineering analysis <span class="el">rubric H</span></h3>
+<p>Three analyses on the final concept (Module 7), each changing a dimension or a part.</p>
+<div class="ana"><div>
+<h3 style="margin-top:0">1 · Will the platform jam?</h3>
+<p>An off-center pull makes a sliding platform skew a fraction of a degree in its clearance and press two diagonal corners into the walls, like a drawer pulled by one corner. Moment balance with friction μ at both contacts gives the line force F, where e is the offset between the pull and the load and L is the guided length:</p>
+<div class="eq">F = V / (1 − 2μe / L)      jams when L ≤ 2μe</div>
+<p>Rev A had e = 14.2 mm and L = 5.75 mm: 2μe/L = 1.73 at μ = 0.35, so <b class="no2">it would have jammed</b>. My Module 5 torque check missed this because it used a flat 1.5× friction factor. Moving the pull to a hub over the load cuts e to 2.0 mm; with L = 12 mm the worst-case pull is 0.93 N and the servo safety factor is 7.6.</p>
+</div><div><div class="fig" id="f-jam" role="img" aria-label="Line force versus guided length for the edge lug and the centered hub"></div>
+<div class="leg"><span><i style="background:var(--red)"></i>edge lug, μ 0.35 / 0.5 (dashed)</span><span><i style="background:var(--blue)"></i>centered hub, μ 0.35 / 0.5 (dashed)</span></div></div></div>
+
+<div class="ana"><div>
+<h3 style="margin-top:0">2 · Lift motion and hand-off</h3>
+<p>A bare <code>write(180)</code> moves the SG90 in about 0.3 s and stops abruptly, nearly 1 g at the top, enough to bounce the ball. A trapezoidal profile (1.5 s, 0.3 s ramps) steps the servo 1° at a time, 6.7 ms per degree at full speed:</p>
+<div class="eq">v = 78.5 / (1.5 − 0.3) = 65.4 mm/s,  a = 0.022 g
+t = 0.05 + 0.3 + 1.5 + 0.13 + 0.29 ≈ 2.3 s</div>
+<p>The chart is my time-step model of line force, F = F<sub>static</sub>·(g + a)/g: it peaks at 0.95 N with the profile versus 1.85 N for the abrupt move (when the platform also nearly drops away from the ball at the stop), so the ball stays seated. The servo then holds 0.5 s, about four times the 0.13 s the ball needs to roll off.</p>
+</div><div><div class="fig" id="f-lift" role="img" aria-label="Platform height and line force versus time for eased and abrupt servo moves"></div>
+<div class="leg"><span><i style="background:var(--blue)"></i>eased profile (1.5 s)</span><span><i style="background:var(--red)"></i>abrupt write(180) (0.3 s)</span></div></div></div>
+
+<div class="ana"><div>
+<h3 style="margin-top:0">3 · Battery and regulator</h3>
+<p>The servo runs from the Uno's 5 V regulator on a 9 V battery. With about 2 Ω internal resistance, current spikes sag the battery; below 7.0 V at the terminals the Uno can reset mid-run.</p>
+<div class="eq">heat: (9 − 0.8 − 5) V × 0.25 A = 0.80 W
+abrupt: 0.7 A × 2 Ω = 1.4 V sag → need 8.4 V
+eased:  0.3 A × 2 Ω = 0.6 V sag → OK to 7.6 V</div>
+<p>The eased profile roughly doubles usable battery life (about 9.8 h vs 4.4 h powered on). Idle current, not the runs, drains the battery, so I added a switched battery box.</p>
+</div><div><div class="fig" id="f-batt" role="img" aria-label="Minimum terminal voltage versus battery rest voltage for abrupt and eased moves, with the 7 volt reset limit"></div>
+<div class="leg"><span><i style="background:var(--blue)"></i>eased</span><span><i style="background:var(--red)"></i>abrupt</span><span><i style="background:var(--mut)"></i>7.0 V reset limit</span></div></div></div>
+
+<h3 id="el-i">Simulation, computational testing and data <span class="el">rubric I</span></h3>
+<div class="ana"><div>
+<p>The hand calculations above use single "typical" values. To see how much the output varies, I wrote a Python model of the ball rolling from the platform edge down the ramp and ran <b>2,000 Monte Carlo trials</b>, sampling the uncertain inputs:</p>
+<ul class="tight"><li>ramp angle 17.2° ± 0.5° (print and assembly error)</li><li>rolling-resistance coefficient 0.01–0.06 (printed layer steps)</li><li>2–15% speed lost at the platform-to-ramp joint, plus 3% at the exit</li></ul>
+<p><b>Result:</b> mean exit speed <b data-k="mean"></b> m/s, 90% of runs between <b data-k="p5"></b> and <b data-k="p95"></b> m/s; <b data-k="in_spec"></b>% of runs land inside the 0.5–1.0 m/s promise and the full cycle takes <b data-k="tmean"></b> s. My conservative hand estimate (0.65 m/s) sits below the whole simulated band, so the promise to #22 holds even if friction is worse than modeled.</p>
+<p><b>Output repeatability:</b> the same runs, continued past the lip until the ball touches the table, land 54 mm past the lip on average, with 95% within ±1.8 mm. The rails fix the ball's height and sideways position at the exit, and the insert-located ramp can twist only about ±0.1°, so sideways drift stays under ±0.2 mm. That's about five times tighter than the ±10 mm requirement. Bounce after landing is not modeled.</p>
+</div><div><div class="fig" id="f-mc" role="img" aria-label="Histogram of simulated exit speed from 2000 runs, all inside the promised 0.5 to 1.0 meter per second band"></div>
+<div class="leg"><span><i style="background:var(--green)"></i>simulated runs</span><span><i style="background:var(--amb)"></i>hand estimate 0.65 m/s</span><span>ideal, no losses: <span data-k="ideal"></span> m/s</span></div></div></div>
+<figure class="vid"><video src="video/elevator_sim.mp4" poster="img/sim_poster.jpg" controls muted loop playsinline preload="metadata"></video>
+<figcaption>Animated cycle from the same model: the lift follows the 1.5 s eased servo profile, and the ball's roll uses the rolling physics above (average friction and joint losses). It leaves the lip at 0.72 m/s and lands 2.45 s after the trigger. Real time, then a 0.25× replay.</figcaption></figure>
+<div class="card"><b>Next level of simulation (planned, NX Motion):</b> the base, tower, cap and ramp as fixed bodies; the platform on a slider joint driven by the same 1.5 s profile, with wall contact friction; the ball as a free sphere with steel-on-PLA contact. Outputs: line force against the SG90's limit, exit speed and timing, and interference checks between the ball and the bridle. Physical validation: count 10 trigger-to-output runs for capture rate, and measure exit speed from slow-motion phone video against a ruler.</div>
+</section>
+
+<section class="part" id="evaluation">
+<p class="kick">Part 4 · Modules 1–10</p><h2>Evaluation, reflection and recommendations</h2>
+
+<h3 id="el-j">External evaluation <span class="el">rubric J</span></h3>
+<p>Feedback came from peer reviews on the discussion boards, the Module 6 digital design review, the instructor, and the neighbors whose devices connect to mine. Each row records what was said and what I changed.</p>
+<div class="card" id="j-pending"><b>Being added:</b> peer and instructor comments from Modules 1–10, each with the change it led to.</div>
+
+<h3>How the final design measures up</h3>
+<p>Scored against the Sheet 1 requirements. "Predicted" means backed by analysis or simulation but not yet measured on a built device.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Requirement</th><th>Target</th><th>Final design</th><th>Status</th></tr></thead><tbody>
+<tr><td>Output speed</td><td>0.5–1.0 m/s</td><td>0.65 (hand) to 0.72 (simulated mean) m/s</td><td><span class="ok">Meets (predicted)</span></td></tr>
+<tr><td>Timing promised to #22</td><td>2–3 s</td><td>≈ 2.3 s</td><td><span class="ok">Meets (predicted)</span></td></tr>
+<tr><td>Hand-off spans the gap</td><td>rolling output</td><td>134 mm ramp to Z 50</td><td><span class="ok">Meets</span></td></tr>
+<tr><td>Powered subfunctions</td><td>1</td><td>SG90 servo lift</td><td><span class="ok">Meets</span></td></tr>
+<tr><td>Largest dimension</td><td>300 mm</td><td>300 × 120 × 212 mm</td><td><span class="ok">Meets</span></td></tr>
+<tr><td>Reset between runs</td><td>60 s</td><td>platform returns on its own in 1.5 s; ball reloads through the port</td><td><span class="ok">Meets (predicted)</span></td></tr>
+<tr><td>Max operating voltage</td><td>5 V (limit 12 V)</td><td>9 V battery</td><td><span class="tbd">Within limit, above target</span></td></tr>
+<tr><td>Build cost</td><td>$40 (limit $75)</td><td>$61.08 total, $21.91 new</td><td><span class="tbd">Within limit, above target</span></td></tr>
+<tr><td>Visible action on video</td><td>5 s</td><td>≈ 2.3 s</td><td><span class="no2">Below target</span> (meets 2 s minimum)</td></tr>
+<tr><td>Input capture rate</td><td>90%</td><td>≈ 100%: the 65 g ball presses the switch with ≈ 1 N through the flap lever at rest and ≈ 4 N on impact, above the 0.6–1.8 N typical of lever micro switches; the remaining risk is aim, set with #20</td><td><span class="ok">Meets (predicted)</span></td></tr>
+<tr><td>Output repeatability</td><td>±10 mm</td><td>±1.8 mm along the path, ±0.2 mm sideways (95% of 2,000 simulated runs); rails fix height and sideways position at the lip</td><td><span class="ok">Meets (predicted)</span></td></tr>
+<tr><td>Longest single print</td><td>6 h</td><td>2 h 8 min for the exit ramp, the longest part, sliced in AnkerMake Studio for an AnkerMake M5 (0.2 mm layers, 15% infill, 3 walls, 3 top/bottom layers); tower 1 h 58 min, each base half ≈ 1.5 h</td><td><span class="ok">Meets</span></td></tr>
+</tbody></table></div>
+
+<h3 id="el-k">Reflection on the design project <span class="el">rubric K</span></h3>
+<div class="two"><div>
+<p><b>Analysis changed the design more than anything else.</b> The biggest correction came in Module 7, when a proper free-body diagram of the platform showed rev A would jam, a problem my Module 5 check had hidden behind a "1.5× for friction" factor. A blanket safety factor felt rigorous at the time, but it skipped the geometry that actually controls binding. Since then I write the mechanism's equilibrium before I pick a margin.</p>
+<p><b>Iteration came from questioning my own fixes.</b> My first fix for jamming was a 25 mm tall platform: correct, but heavy. Looking at the jam equation again pointed to the other variable, the offset, which led to the centered bridle. It is lighter and more robust, and it opened room for the load port.</p>
+</div><div>
+<p><b>Manufacturing should start earlier.</b> Printability problems (angled arms needing supports, a ramp floor over air, a base longer than my printer bed) only surfaced in Module 9, and fixing the ramp caused a collision with the Arduino that I had to resolve by moving the board. Checking print orientation and assembly interference at the sketch stage would have saved a full revision.</p>
+<p><b>Limitations I want to be clear about.</b> The device hasn't been built and run yet, so output repeatability (±1.8 mm predicted) and the near-100% capture rate are predictions from simulation and forces, not measurements. Friction values are estimates from typical PLA data. The visible action (2.3 s) is shorter than my 5 s target because I prioritized the timing promised to #22.</p>
+</div></div>
+
+<h3 id="el-l">Recommendations <span class="el">rubric L</span></h3>
+<p>For anyone building this device or a similar lift, in the order I would do them:</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Recommendation</th><th>How to implement it</th><th>Caveat</th></tr></thead><tbody>
+<tr><td>Check every sliding carriage for binding before sizing the motor</td><td>Write F = V/(1 − 2μe/L) for the real geometry; keep L at least 3× the jam length 2μe, or put the pull over the load</td><td>μ for printed parts varies; use the worst case (0.5 for PLA on PLA)</td></tr>
+<tr><td>Test-print the fits first</td><td>Print a 10 mm slice of the tower channel and the platform; adjust the 0.3 mm clearance before the 2-hour tower print</td><td>Clearances change between printers and filaments</td></tr>
+<tr><td>Validate the simulation on the real device</td><td>Run 20 balls onto a 1 mm grid with a chalk-dusted ball to mark each landing; pass if every mark is within ±10 mm. Film the same runs in slow motion to check the 0.68–0.75 m/s band and update the model's friction values</td><td>Phone frame rate limits accuracy to about ±0.05 m/s</td></tr>
+<tr><td>Confirm the platform reached the top</td><td>Add a second micro switch at the top of travel, so the Uno only releases and lowers after it is pressed</td><td>Adds one part and one input pin</td></tr>
+<tr><td>Replace the 9 V battery</td><td>Use a USB power bank with a split cable for the servo, as in my Module 5 plan; it holds voltage better under servo spikes</td><td>Needs a cable mount on the base</td></tr>
+<tr><td>Lengthen the visible action</td><td>Agree a longer timing window with #22, then slow the lift to 3 s in code; a magazine through the load port could also queue several balls</td><td>Changes the promised 2–3 s interface, so both neighbors must agree</td></tr>
+<tr><td>Lower guide friction</td><td>Line the tower channel with PTFE tape or use two steel guide rods</td><td>Rods add cost and alignment steps</td></tr>
+</tbody></table></div>
+</section>
+<footer>
+<p>Tyler Lane · ME 382, Oregon State University Ecampus, Fall 2026. Renders and drawings come from my parametric model of the design; the simulations and the video are my own models.</p>
+<p><a data-link="prev" href="#chain">← #20 Daniel Bell</a> · <a href="#top">Back to top</a> · <a data-link="next" href="#chain">#22 Zephram Kazimer →</a></p>
+</footer>
+</main>
+</div>
+<dialog id="zoom"><button type="button" aria-label="Close">×</button><img alt=""></dialog>
+
+<script>
+{
+const LINKS={prev:'',next:''}; // paste #20 and #22 portfolio URLs here
+const D={"jam":{"L":[2.0,2.25,2.5,2.75,3.0,3.25,3.5,3.75,4.0,4.25,4.5,4.75,5.0,5.25,5.5,5.75,6.0,6.25,6.5,6.75,7.0,7.25,7.5,7.75,8.0,8.25,8.5,8.75,9.0,9.25,9.5,9.75,10.0,10.25,10.5,10.75,11.0,11.25,11.5,11.75,12.0,12.25,12.5,12.75,13.0,13.25,13.5,13.75,14.0,14.25,14.5,14.75,15.0,15.25,15.5,15.75,16.0,16.25,16.5,16.75,17.0,17.25,17.5,17.75,18.0,18.25,18.5,18.75,19.0,19.25,19.5,19.75,20.0,20.25,20.5,20.75,21.0,21.25,21.5,21.75,22.0,22.25,22.5,22.75,23.0,23.25,23.5,23.75,24.0,24.25,24.5,24.75,25.0,25.25,25.5,25.75,26.0,26.25,26.5,26.75,27.0,27.25,27.5,27.75,28.0,28.25,28.5,28.75,29.0,29.25,29.5,29.75,30.0],"lug35":[NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,25.89,14.681,10.392,8.125,6.724,5.772,5.083,4.561,4.152,3.823,3.553,3.326,3.134,2.969,2.826,2.7,2.589,2.49,2.401,2.321,2.249,2.183,2.123,2.067,2.016,1.969,1.926,1.885,1.848,1.812,1.78,1.749,1.72,1.692,1.666,1.642,1.619,1.597,1.576,1.557,1.538,1.52,1.503,1.487,1.471,1.456,1.442,1.428,1.415,1.403,1.391,1.379,1.368,1.357,1.347,1.337,1.327,1.318,1.309,1.3,1.291,1.283,1.275,1.268,1.26,1.253,1.246,1.239,1.233,1.226,1.22,1.214,1.208,1.202,1.197,1.191,1.186,1.181,1.176,1.171],"lug50":[NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,37.845,20.999,14.681,11.372,9.336,7.956,6.96,6.207,5.617,5.143,4.754,4.428,4.152,3.915,3.709,3.528,3.369,3.227,3.099,2.985,2.881,2.786,2.7,2.621,2.548,2.48,2.418,2.36,2.306,2.256,2.208,2.164,2.123,2.083,2.046,2.012,1.979,1.947,1.918,1.889,1.862,1.837,1.812,1.789,1.767,1.746,1.725,1.706,1.687,1.669,1.652,1.635,1.619,1.604,1.589,1.574,1.561,1.547,1.534,1.522,1.51,1.498,1.487],"hub35":[2.577,2.046,1.757,1.575,1.449,1.358,1.288,1.234,1.189,1.153,1.122,1.096,1.074,1.054,1.037,1.022,1.008,0.996,0.985,0.975,0.966,0.958,0.95,0.943,0.937,0.931,0.925,0.92,0.915,0.911,0.907,0.903,0.899,0.895,0.892,0.889,0.886,0.883,0.88,0.878,0.875,0.873,0.87,0.868,0.866,0.864,0.862,0.861,0.859,0.857,0.856,0.854,0.853,0.851,0.85,0.848,0.847,0.846,0.845,0.844,0.842,0.841,0.84,0.839,0.838,0.837,0.836,0.835,0.834,0.834,0.833,0.832,0.831,0.83,0.83,0.829,0.828,0.828,0.827,0.826,0.826,0.825,0.824,0.824,0.823,0.823,0.822,0.821,0.821,0.82,0.82,0.819,0.819,0.818,0.818,0.817,0.817,0.817,0.816,0.816,0.815,0.815,0.814,0.814,0.814,0.813,0.813,0.813,0.812,0.812,0.812,0.811,0.811],"hub50":[NaN,6.957,3.865,2.834,2.319,2.01,1.804,1.656,1.546,1.46,1.391,1.335,1.288,1.249,1.215,1.185,1.16,1.137,1.117,1.098,1.082,1.067,1.054,1.042,1.031,1.02,1.011,1.002,0.994,0.986,0.979,0.972,0.966,0.96,0.955,0.95,0.945,0.94,0.936,0.932,0.928,0.924,0.92,0.917,0.914,0.91,0.907,0.905,0.902,0.899,0.897,0.894,0.892,0.89,0.888,0.885,0.883,0.881,0.88,0.878,0.876,0.874,0.873,0.871,0.87,0.868,0.867,0.865,0.864,0.863,0.861,0.86,0.859,0.858,0.857,0.855,0.854,0.853,0.852,0.851,0.85,0.849,0.848,0.848,0.847,0.846,0.845,0.844,0.843,0.842,0.842,0.841,0.84,0.839,0.839,0.838,0.837,0.837,0.836,0.835,0.835,0.834,0.834,0.833,0.832,0.832,0.831,0.831,0.83,0.83,0.829,0.829,0.828]},"lift":{"t":[0.0,0.02,0.04,0.06,0.08,0.1,0.12,0.14,0.16,0.18,0.2,0.22,0.24,0.26,0.28,0.3,0.32,0.34,0.36,0.38,0.4,0.42,0.44,0.46,0.48,0.5,0.52,0.54,0.56,0.58,0.6,0.62,0.64,0.66,0.68,0.7,0.72,0.74,0.76,0.78,0.8,0.82,0.84,0.86,0.88,0.9,0.92,0.94,0.96,0.98,1.0,1.02,1.04,1.06,1.08,1.1,1.12,1.14,1.16,1.18,1.2,1.22,1.24,1.26,1.28,1.3,1.32,1.34,1.36,1.38,1.4,1.42,1.44,1.46,1.48,1.5,1.52,1.54,1.56,1.58,1.6,1.62,1.64,1.66,1.68,1.7,1.72,1.74,1.76,1.78,1.8,1.82,1.84,1.86,1.88,1.9,1.92,1.94,1.96,1.98],"posE":[0.0,0.06,0.2,0.43,0.75,1.16,1.65,2.23,2.9,3.65,4.49,5.42,6.44,7.54,8.73,10.01,11.32,12.63,13.93,15.24,16.55,17.86,19.17,20.48,21.78,23.09,24.4,25.71,27.02,28.33,29.63,30.94,32.25,33.56,34.87,36.18,37.48,38.79,40.1,41.41,42.72,44.03,45.33,46.64,47.95,49.26,50.57,51.88,53.18,54.49,55.8,57.11,58.42,59.73,61.03,62.34,63.65,64.96,66.27,67.58,68.88,70.13,71.3,72.38,73.37,74.27,75.08,75.81,76.45,77.01,77.47,77.85,78.15,78.35,78.47,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5],"posU":[0.04,2.56,8.14,13.96,19.77,25.59,31.4,37.21,43.03,48.84,54.66,60.47,66.29,72.1,77.1,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.5],"FE":[0.951,0.951,0.951,0.951,0.951,0.951,0.951,0.951,0.951,0.951,0.951,0.951,0.951,0.951,0.951,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.909,0.909,0.909,0.909,0.909,0.909,0.909,0.909,0.909,0.909,0.909,0.909,0.909,0.909,0.909,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93],"FU":[1.849,1.849,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.011,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93],"FEmax":0.95,"FUmax":1.85,"aUmax_g":0.99},"mc":{"N":2000,"edges":[0.5,0.51,0.52,0.53,0.54,0.55,0.56,0.57,0.58,0.59,0.6,0.61,0.62,0.63,0.64,0.65,0.66,0.67,0.68,0.69,0.7,0.71,0.72,0.73,0.74,0.75,0.76,0.77,0.78,0.79,0.8,0.81,0.82,0.83,0.84,0.85],"hist":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,9,51,138,270,315,323,308,286,180,101,17,2,0,0,0,0,0,0,0],"mean":0.717,"p5":0.684,"p95":0.751,"in_spec":100.0,"tmean":2.29,"tmin":2.27,"tmax":2.31,"t_in":100.0},"ideal":0.787,"batt":{"Vr":[6.5,6.6,6.7,6.8,6.9,7.0,7.1,7.2,7.3,7.4,7.5,7.6,7.7,7.8,7.9,8.0,8.1,8.2,8.3,8.4,8.5,8.6,8.7,8.8,8.9,9.0,9.1,9.2,9.3,9.4,9.5,9.6],"U":[5.1,5.2,5.3,5.4,5.5,5.6,5.7,5.8,5.9,6.0,6.1,6.2,6.3,6.4,6.5,6.6,6.7,6.8,6.9,7.0,7.1,7.2,7.3,7.4,7.5,7.6,7.7,7.8,7.9,8.0,8.1,8.2],"E":[5.9,6.0,6.1,6.2,6.3,6.4,6.5,6.6,6.7,6.8,6.9,7.0,7.1,7.2,7.3,7.4,7.5,7.6,7.7,7.8,7.9,8.0,8.1,8.2,8.3,8.4,8.5,8.6,8.7,8.8,8.9,9.0],"limit":7.0}};
+for(const a of document.querySelectorAll('[data-link]')){const u=LINKS[a.dataset.link];if(u){a.href=u;a.classList.remove('pending');const s=a.querySelector('.st');if(s)s.textContent='open portfolio ↗'}}
+for(const el of document.querySelectorAll('[data-k]')){const k=el.dataset.k;el.textContent=k==='ideal'?D.ideal.toFixed(2):k==='in_spec'?D.mc.in_spec.toFixed(0):(+D.mc[k]).toFixed(2)}
+const dlg=document.getElementById('zoom'),dimg=dlg.querySelector('img');
+document.addEventListener('click',e=>{const im=e.target.closest('img[data-zoom]');if(im){dimg.src=im.src;dimg.alt=im.alt;try{dlg.showModal()}catch(_){}}});
+dlg.addEventListener('click',()=>dlg.close());
+const css=n=>getComputedStyle(document.body).getPropertyValue(n).trim()||'#888';
+const col=v=>{const t=document.createElement('span');t.style.color=`var(${v})`;document.body.appendChild(t);const c=getComputedStyle(t).color;t.remove();return c};
+function chart(id,o){
+ const host=document.getElementById(id);
+ const draw=()=>{
+  const W=host.clientWidth,H=host.clientHeight,sm=W<520,m={l:sm?40:54,r:14,t:14,b:sm?36:44};
+  const X=v=>m.l+(v-o.x[0])/(o.x[1]-o.x[0])*(W-m.l-m.r),Y=v=>H-m.b-(v-o.y[0])/(o.y[1]-o.y[0])*(H-m.t-m.b);
+  const ink=col('--ink'),mut=col('--mut'),ln=col('--line');let s='';
+  const tk=(a,b,n)=>{const r=(b-a)/n,p=10**Math.floor(Math.log10(r)),f=r/p,st=(f<1.5?1:f<3?2:f<7?5:10)*p,out=[];for(let v=Math.ceil(a/st-1e-9)*st;v<=b+1e-9;v+=st)out.push(+v.toFixed(6));return out};
+  for(const v of tk(o.y[0],o.y[1],sm?4:5)){const y=Y(v);s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}" stroke="${ln}"/><text x="${m.l-6}" y="${y+4}" text-anchor="end" font-size="12" fill="${mut}">${v}</text>`}
+  for(const v of tk(o.x[0],o.x[1],sm?4:6)){const x=X(v);s+=`<text x="${x}" y="${H-m.b+16}" text-anchor="middle" font-size="12" fill="${mut}">${v}</text>`}
+  s+=`<text x="${(m.l+W-m.r)/2}" y="${H-4}" text-anchor="middle" font-size="13" fill="${ink}">${o.xl}</text><text transform="translate(13,${(m.t+H-m.b)/2}) rotate(-90)" text-anchor="middle" font-size="13" fill="${ink}">${o.yl}</text>`;
+  s+=o.extra?o.extra(X,Y,{ink,mut}):'';
+  for(const r of o.series||[]){let d='',pen=false;r.y.forEach((v,i)=>{const x=r.x[i];if(v==null||isNaN(v)||v>o.y[1]*1.02||x<o.x[0]||x>o.x[1]){pen=false;return}d+=(pen?'L':'M')+X(x).toFixed(1)+','+Y(v).toFixed(1);pen=true});
+   s+=`<path d="${d}" fill="none" stroke="${col(r.c)}" stroke-width="${r.w||2.5}" ${r.dash?'stroke-dasharray="6 5"':''}/>`}
+  for(const p of o.pts||[]){s+=`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="5" fill="${col(p.c)}"/><text x="${X(p.x)+(p.dx||8)}" y="${Y(p.y)+(p.dy||-8)}" font-size="12" fill="${ink}" text-anchor="${p.a||'start'}">${sm&&p.s?p.s:p.t}</text>`}
+  host.innerHTML=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`};
+ const ro=new ResizeObserver(draw);ro.observe(host);
+ const mo=new MutationObserver(draw);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+}
+const J=D.jam;
+chart('f-jam',{x:[2,30],y:[0,5],xl:'guided length L (mm)',yl:'line force F (N)',series:[
+ {x:J.L,y:J.lug35,c:'--red'},{x:J.L,y:J.lug50,c:'--red',dash:1},{x:J.L,y:J.hub35,c:'--blue'},{x:J.L,y:J.hub50,c:'--blue',dash:1}],
+ pts:[{x:12,y:0.93,c:'--blue',t:'rev C: L 12, F 0.93 N',s:'rev C',dy:-12},{x:25,y:1.82,c:'--red',t:'option: L 25, F 1.82 N',s:'L 25',a:'end',dx:-8,dy:-12}],
+ extra:(X,Y,c)=>`<line x1="${X(5.75)}" x2="${X(5.75)}" y1="${Y(0)}" y2="${Y(5)}" stroke="${col('--red')}" stroke-dasharray="3 4"/><text x="${X(5.75)+6}" y="${Y(4.6)}" font-size="12" fill="${c.ink}">rev A: L 5.75 → jams</text>`});
+const Lf=D.lift;
+chart('f-lift',{x:[0,1.8],y:[0,2],xl:'time after servo starts (s)',yl:'line force (N)',series:[
+ {x:Lf.t,y:Lf.FU,c:'--red',w:2},{x:Lf.t,y:Lf.FE,c:'--blue',w:3}],
+ pts:[{x:0.0,y:Lf.FUmax,c:'--red',t:`abrupt peak ${Lf.FUmax} N`,s:`${Lf.FUmax} N`,dx:10,dy:4},{x:0.3,y:Lf.FEmax,c:'--blue',t:`eased peak ${Lf.FEmax} N`,s:`${Lf.FEmax} N`,dx:8,dy:-12}],
+ extra:(X,Y,c)=>`<line x1="${X(0)}" x2="${X(1.8)}" y1="${Y(0.93)}" y2="${Y(0.93)}" stroke="${c.mut}" stroke-dasharray="4 4"/><text x="${X(1.78)}" y="${Y(0.93)+16}" text-anchor="end" font-size="12" fill="${c.mut}">static pull 0.93 N</text><text x="${X(1.5)}" y="${Y(1.6)}" text-anchor="middle" font-size="12" fill="${c.mut}">eased move ends at 1.5 s</text><line x1="${X(1.5)}" x2="${X(1.5)}" y1="${Y(0)}" y2="${Y(1.5)}" stroke="${c.mut}" stroke-dasharray="2 4"/>`});
+const B=D.batt;
+chart('f-batt',{x:[6.5,9.6],y:[5,9.6],xl:'battery voltage at rest (V)',yl:'lowest voltage in a run (V)',series:[{x:B.Vr,y:B.E,c:'--blue'},{x:B.Vr,y:B.U,c:'--red'}],
+ extra:(X,Y,c)=>`<line x1="${X(6.5)}" x2="${X(9.6)}" y1="${Y(7)}" y2="${Y(7)}" stroke="${c.mut}" stroke-dasharray="5 4"/><text x="${X(6.6)}" y="${Y(7)-6}" font-size="12" fill="${c.mut}">Uno may reset below 7.0 V</text>`,
+ pts:[{x:7.6,y:7.0,c:'--blue',t:'eased OK to 7.6 V',s:'7.6',dy:18},{x:8.4,y:7.0,c:'--red',t:'abrupt needs 8.4 V',s:'8.4',dy:18}]});
+const M=D.mc,ed=M.edges,mx=Math.max(...M.hist);
+chart('f-mc',{x:[0.45,1.05],y:[0,mx*1.15],xl:'exit speed (m/s)',yl:'runs (of 2,000)',
+ extra:(X,Y,c)=>{let s=`<rect x="${X(0.5)}" y="${Y(mx*1.15)}" width="${X(1.0)-X(0.5)}" height="${Y(0)-Y(mx*1.15)}" fill="${col('--green')}" opacity=".08"/><text x="${X(0.75)}" y="${Y(mx*1.08)}" text-anchor="middle" font-size="12" fill="${c.mut}">promised to #22: 0.5–1.0 m/s</text>`;
+  M.hist.forEach((h,i)=>{if(!h)return;const x0=X(ed[i]),x1=X(ed[i+1]);s+=`<rect x="${x0+0.5}" y="${Y(h)}" width="${Math.max(x1-x0-1,1)}" height="${Y(0)-Y(h)}" fill="${col('--green')}"/>`});
+  s+=`<line x1="${X(0.65)}" x2="${X(0.65)}" y1="${Y(0)}" y2="${Y(mx*0.95)}" stroke="${col('--amb')}" stroke-width="2.5"/><text x="${X(0.65)-6}" y="${Y(mx*0.9)}" font-size="12" text-anchor="end" fill="${c.ink}">hand estimate</text>`;return s}});
+}
+</script>
+</body>
+</html>
